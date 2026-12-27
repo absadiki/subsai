@@ -10,6 +10,7 @@
 * [Features](#features)
 * [Installation](#installation)
 * [Usage](#usage)
+    * [Try Online](#try-online)
     * [Web-UI](#web-ui)
     * [CLI](#cli)
     * [From Python](#from-python)
@@ -112,13 +113,19 @@ pip install git+https://github.com/absadiki/subsai
 > For more information, see https://github.com/absadiki/subsai/issues/162.
 
 # Usage
+### Try Online
+
+[![Try Subs AI Subtitle Generator on Socialistic](https://socialistic.ai/api/embed/subsai-0aea36?lang=en)](https://socialistic.ai/en/skill/subsai-0aea36?utm_source=github&utm_medium=readme&utm_campaign=20261209-audio-transcription&utm_content=badge)
+
+Upload an audio or video file to [generate, translate, auto-sync, or merge subtitles in the browser](https://socialistic.ai/en/skill/subsai-0aea36?utm_source=github&utm_medium=readme&utm_campaign=20261209-audio-transcription&utm_content=hyperlink) without installing `ffmpeg`, Python, or CUDA dependencies locally.
+
 ### Web-UI
 
-To use the web-UI, run the following command on the terminal
+To use the web-UI, start the local Streamlit server from your terminal first:
 ```shell
 subsai-webui
 ```
-And a web page will open on your default browser, otherwise navigate to the links provided by the command
+And a web page will open on your default browser, otherwise open `http://localhost:8501` (or the URL printed in the terminal).
 
 You can also run the Web-UI using [Docker](#docker).
 
@@ -176,6 +183,8 @@ To install:
 1. `git clone https://github.com/absadiki/subsai`
 2. `cd subsai`
 3. `uv pip install -e .`
+
+*Note: Use a dedicated virtual environment for editable installs (`pip install -e .` / `uv pip install -e .`), as editable mode adds a `.pth` file on `sys.path` that takes precedence over a system-installed `subsai` package when running `subsai-webui` (remove the `.pth` file or avoid running from the cloned `subsai` directory if you want the system install instead).*
 
 *Note: For minimal installs or if having issues installing dependencies, you can comment the dependencies for backends you won't use in the file `requirements.txt`.*
 
